@@ -1,5 +1,48 @@
 # FastAPI Demo Project
 
+### folder structure
+
+```
+C:\Python Practice\fastapi_demo_project
+├── .git/
+├── app/
+│   ├── core/
+│   │   └── config.py
+│   ├── db/
+│   │   ├── base.py
+│   │   ├── init_db.py
+│   │   └── session.py
+│   ├── dependencies/
+│   │   └── db.py
+│   ├── models/
+│   │   └── product.py
+│   ├── routers/
+│   │   └── products.py
+│   ├── schemas/
+│   │   └── product.py
+│   └── main.py
+├── frontend/
+│   ├── node_modules/   (not expanded)
+│   ├── public/
+│   │   ├── index.html
+│   │   └── manifest.json
+│   ├── src/
+│   │   ├── App.css
+│   │   ├── App.js
+│   │   ├── TaglineSection.css
+│   │   ├── TaglineSection.js
+│   │   ├── index.css
+│   │   └── index.js
+│   ├── package-lock.json
+│   └── package.json
+├── myenv/
+├── __pycache__/
+├── .env
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
 ## Description
 A full-stack web application combining a FastAPI backend with a React frontend. This project demonstrates modern API development with PostgreSQL database integration and interactive user interfaces.
 
