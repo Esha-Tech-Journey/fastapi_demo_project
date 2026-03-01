@@ -1,5 +1,6 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from mangum import Mangum
 
 from app.core.config import FRONTEND_ORIGIN
 from app.db.base import Base
@@ -26,6 +27,15 @@ def on_startup():
 
 @app.get("/")
 def greet():
-    return "Hi, welcome to fastapi learning world!"
+    return {"message": "CI/CD with Lambda Working!"}
 
 app.include_router(products.router, prefix="/products", tags=["products"])
+
+# This is REQUIRED for Lambda
+handler = Mangum(app)
+
+# Optional: local development entrypoint (Lambda does not use this)
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
